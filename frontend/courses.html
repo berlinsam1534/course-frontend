@@ -1,0 +1,26 @@
+
+<h2>Courses</h2>
+<div id="courses"></div>
+
+<script>
+fetch("http://localhost:5000/courses")
+.then(res=>res.json())
+.then(data=>{
+
+let output="";
+
+data.forEach(course=>{
+
+output+=`
+<h3>${course.title}</h3>
+<p>${course.description}</p>
+<a href="${course.videoUrl}">Watch</a>
+<br><br>
+`;
+
+});
+
+document.getElementById("courses").innerHTML=output;
+
+})
+</script>

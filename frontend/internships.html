@@ -1,0 +1,26 @@
+
+<h2>Internships</h2>
+<div id="internships"></div>
+
+<script>
+fetch("http://localhost:5000/internships")
+.then(res=>res.json())
+.then(data=>{
+
+let output="";
+
+data.forEach(item=>{
+
+output+=`
+<h3>${item.company}</h3>
+<p>${item.role}</p>
+<a href="${item.applyLink}">Apply</a>
+<br><br>
+`;
+
+});
+
+document.getElementById("internships").innerHTML=output;
+
+})
+</script>

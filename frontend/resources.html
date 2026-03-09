@@ -1,0 +1,26 @@
+
+<h2>Resources</h2>
+<div id="resources"></div>
+
+<script>
+fetch("http://localhost:5000/resources")
+.then(res=>res.json())
+.then(data=>{
+
+let output="";
+
+data.forEach(item=>{
+
+output+=`
+<h3>${item.title}</h3>
+<p>${item.description}</p>
+<a href="${item.pdfUrl}">Download PDF</a>
+<br><br>
+`;
+
+});
+
+document.getElementById("resources").innerHTML=output;
+
+})
+</script>

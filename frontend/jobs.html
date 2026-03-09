@@ -1,0 +1,26 @@
+
+<h2>Jobs</h2>
+<div id="jobs"></div>
+
+<script>
+fetch("http://localhost:5000/jobs")
+.then(res=>res.json())
+.then(data=>{
+
+let output="";
+
+data.forEach(job=>{
+
+output+=`
+<h3>${job.company}</h3>
+<p>${job.role} - ${job.location}</p>
+<a href="${job.applyLink}">Apply</a>
+<br><br>
+`;
+
+});
+
+document.getElementById("jobs").innerHTML=output;
+
+})
+</script>
